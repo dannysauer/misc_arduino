@@ -67,8 +67,11 @@ With the firmware running, open the ESPHome log viewer and point the AC's
 original remote at the VS1838B from about 15 cm. Press each button you want to
 capture. The log will print `Raw:` lines for each code received.
 
-Copy those raw code arrays into the matching `button:` entries in
-`ac-controller.yaml`, then reflash.
+Until a code is learned, each `button:` entry in `ac-controller.yaml` only logs
+a message. To arm one, paste its raw code array into the commented-out
+`transmit_raw` block, uncomment the block, delete the `logger.log` line, and
+reflash. (ESPHome rejects an empty `code:` list, which is why the blocks start
+out commented.)
 
 Once you know the AC brand, check [ESPHome climate IR components](https://esphome.io/components/climate/climate_ir.html)
 — if your protocol is supported you can replace the raw buttons with a proper
@@ -117,7 +120,14 @@ Add the sensor and template blocks from `ha-notes.yaml` to your Home Assistant
 `configuration.yaml` (or the relevant split config files). Update the Z-wave
 entity IDs to match your outlet.
 
-### 6. Frigate (optional)
+### 6. Voice
+
+Wake-word detection runs in Home Assistant, not on the XIAO: the device streams
+microphone audio to HA whenever it's connected. Install the openWakeWord add-on
+and pick a wake word in your Assist pipeline. If the extra WiFi traffic matters,
+ESPHome's `micro_wake_word` can do the detection on the device instead.
+
+### 7. Frigate (optional)
 
 See the commented-out go2rtc and Frigate config at the bottom of `ha-notes.yaml`.
 

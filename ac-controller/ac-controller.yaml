@@ -43,7 +43,7 @@ logger:
 light:
   - platform: status_led
     name: "Status LED"
-    id: status_led
+    id: status_light   # "status_led" is reserved — it's an integration name
     pin:
       number: GPIO21
       inverted: true
@@ -55,14 +55,18 @@ light:
 # These are internal to the Sense expansion board and are
 # fixed; do not change them.
 # ═══════════════════════════════════════════════════════════
+# Camera control bus (SCCB), internal to the Sense board
+i2c:
+  - id: cam_i2c
+    sda: GPIO40
+    scl: GPIO39
+
 esp32_camera:
   name: "AC Display Camera"
   external_clock:
     pin: GPIO10
     frequency: 20MHz
-  i2c_pins:
-    sda: GPIO40
-    scl: GPIO39
+  i2c_id: cam_i2c
   data_pins: [GPIO15, GPIO17, GPIO18, GPIO16, GPIO14, GPIO12, GPIO11, GPIO48]
   vsync_pin: GPIO38
   href_pin: GPIO47
@@ -106,6 +110,7 @@ esp32_camera_web_server:
 remote_transmitter:
   pin: GPIO4   # D3 on XIAO header
   carrier_duty_percent: 50%
+  non_blocking: true   # the default since 2025.11; set explicitly to silence the warning
 
 # ═══════════════════════════════════════════════════════════
 # IR RECEIVER (VS1838B)
@@ -129,15 +134,21 @@ remote_receiver:
     mode:
       input: true
       pullup: true
+    # GPIO3 is a strapping pin, but it only selects the JTAG source when an
+    # eFuse is burned, which it isn't on the XIAO. The VS1838B idles high.
+    ignore_strapping_warning: true
   dump: all
   tolerance: 25%
 
 # ═══════════════════════════════════════════════════════════
 # AC CONTROL BUTTONS
 #
-# Replace each empty code: [] with the raw values captured
-# from the VS1838B log. Values are in microseconds;
-# positive = mark (carrier on), negative = space (carrier off).
+# Until a code is learned, each button only logs a message
+# (ESPHome rejects an empty code list). To arm a button, paste
+# the raw values from the VS1838B log into its commented-out
+# transmit_raw block, uncomment it, and delete the logger line.
+# Values are in microseconds; positive = mark (carrier on),
+# negative = space (carrier off).
 #
 # Example (typical NEC-like AC remote):
 #   code: [9000, -4500, 560, -560, 560, -1680, 560, -560, ...]
@@ -152,81 +163,91 @@ button:
     name: "AC Power Toggle"
     icon: mdi:power
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO: paste learned code here
+      - logger.log: "AC Power Toggle: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
   - platform: template
     name: "AC Mode Cool"
     icon: mdi:snowflake
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO
+      - logger.log: "AC Mode Cool: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
   - platform: template
     name: "AC Mode Heat"
     icon: mdi:fire
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO
+      - logger.log: "AC Mode Heat: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
   - platform: template
     name: "AC Mode Fan Only"
     icon: mdi:fan
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO
+      - logger.log: "AC Mode Fan Only: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
   - platform: template
     name: "AC Mode Dry"
     icon: mdi:water-percent
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO
+      - logger.log: "AC Mode Dry: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
   - platform: template
     name: "AC Fan Speed Low"
     icon: mdi:fan-speed-1
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO
+      - logger.log: "AC Fan Speed Low: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
   - platform: template
     name: "AC Fan Speed Medium"
     icon: mdi:fan-speed-2
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO
+      - logger.log: "AC Fan Speed Medium: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
   - platform: template
     name: "AC Fan Speed High"
     icon: mdi:fan-speed-3
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO
+      - logger.log: "AC Fan Speed High: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
   - platform: template
     name: "AC Temp Up"
     icon: mdi:thermometer-plus
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO
+      - logger.log: "AC Temp Up: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
   - platform: template
     name: "AC Temp Down"
     icon: mdi:thermometer-minus
     on_press:
-      - remote_transmitter.transmit_raw:
-          carrier_frequency: 38kHz
-          code: []  # TODO
+      - logger.log: "AC Temp Down: no IR code learned yet"
+      # - remote_transmitter.transmit_raw:
+      #     carrier_frequency: 38kHz
+      #     code: []
 
 # ═══════════════════════════════════════════════════════════
 # MICROPHONE (PDM)
@@ -242,32 +263,41 @@ button:
 # ═══════════════════════════════════════════════════════════
 i2s_audio:
   - id: i2s_in
-    i2s_lrclk_pin: GPIO42   # PDM CLK
-    i2s_din_pin: GPIO41     # PDM DATA
+    i2s_lrclk_pin: GPIO42   # PDM CLK (PDM uses the word-select line as clock)
 
 microphone:
   - platform: i2s_audio
     i2s_audio_id: i2s_in
     id: ac_mic
+    i2s_din_pin: GPIO41     # PDM DATA — the data pin belongs to the mic
     adc_type: external
     pdm: true
 
 # Voice assistant — integrates with Home Assistant Assist pipeline.
-# Requires HA 2023.10+ with at least one Assist pipeline configured.
-# Use the amber status LED as a listening indicator.
+# Wake-word detection runs in Home Assistant (install the openWakeWord
+# add-on and pick a wake word in the Assist pipeline): the device streams
+# microphone audio to HA whenever the API is connected.
+# On-device detection with `micro_wake_word` is the lighter option on
+# WiFi, at the cost of CPU time shared with the camera.
+# The amber status LED lights while it is listening.
 voice_assistant:
   microphone: ac_mic
+  use_wake_word: true
   noise_suppression_level: 2
   auto_gain: 31dBFS
   volume_multiplier: 2.0
+  on_client_connected:
+    - voice_assistant.start_continuous:
+  on_client_disconnected:
+    - voice_assistant.stop:
   on_listening:
     - light.turn_on:
-        id: status_led
+        id: status_light
         effect: none
   on_end:
-    - light.turn_off: status_led
+    - light.turn_off: status_light
   on_error:
-    - light.turn_on: status_led
+    - light.turn_on: status_light
 
 # ═══════════════════════════════════════════════════════════
 # SENSORS

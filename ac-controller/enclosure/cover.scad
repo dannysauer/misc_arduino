@@ -1,14 +1,15 @@
 // cover.scad — flat back plate carrying the ball socket
 //
-// Closes the open side of the box, bolts into the four standoffs, and
-// pinches the board between its pads and the standoff seats. The ball
-// socket is a recess in the plate's thickness rather than a boss standing
-// proud of it, which keeps the outer face flat.
+// Closes the open side of the box, bolts into the four posts, and pinches
+// the board's two long edges between its pads and the seats on the side
+// walls. The ball socket is a recess in the plate's thickness rather than
+// a boss standing proud of it, which keeps the outer face flat.
 //
 // PRINT ORIENTATION: outer face (socket side) DOWN on the bed.
-//   No supports. Everything on the inner face — pads, lip, nut pockets —
-//   points up. The socket cavity narrows as it rises, so it self-supports
-//   like a dome; only its small apex and the screw counterbores bridge.
+//   No supports. Everything on the inner face — pads, nut pockets, the USB
+//   notch — points up. The socket cavity narrows as it rises, so it
+//   self-supports like a dome; only its small apex and the screw
+//   counterbores bridge.
 // MATERIAL: PETG
 
 include <params.scad>
@@ -21,23 +22,16 @@ module cover() {
                 cube([cover_w, cover_l, cover_t]);
 
             // ── Board pads ────────────────────────────────────────
-            // Directly opposite the standoff seats. They stand proud by
-            // the wiring clearance plus a little interference, so bolting
-            // the cover down squeezes the board onto the seats.
+            // One per long edge, directly opposite the seats. Each
+            // overlaps the board by pad_over and reaches down to the
+            // board's top face plus a little interference, so bolting the
+            // cover down squeezes the edge onto its seat.
             for (sx = [-1, 1])
-                for (sy = [-1, 1])
-                    translate([sx * stand_x - pad_w/2,
-                               sy * pad_y - pad_l/2,
-                               cover_z0 - (wire_gap + pinch)])
-                        cube([pad_w, pad_l, wire_gap + pinch]);
-
-            // ── Registration lip (±X walls only) ──────────────────
-            // Short segments clear of the standoffs; they drop into the
-            // cavity and locate the plate while the screws go in.
-            for (sx = [-1, 1])
-                translate([sx * (ci_w/2 - lip_cl - lip_t), -lip_y,
-                           cover_z0 - lip_h])
-                    cube([lip_t, 2*lip_y, lip_h]);
+                translate([sx > 0 ? board_w/2 - pad_over : -board_w/2 - 0.1,
+                           clamp_y0,
+                           board_top - pinch])
+                    cube([pad_over + 0.1, clamp_y1 - clamp_y0,
+                          cover_z0 - board_top + pinch + 0.01]);
         }
 
         // ── Ball socket ───────────────────────────────────────────
@@ -56,13 +50,22 @@ module cover() {
                 }
 
         // ── Clamp screws + captive nuts ───────────────────────────
-        // The nut presses into a pocket on the inner face; the screw
-        // comes up from under the cap and pulls it against the ball.
-        for (sy = [-1, 1])
-            translate([0, sy * sock_screw_dy, cover_z0 - 0.1]) {
+        // The nut presses into a pocket on the inner face; running the
+        // screw in from the cap pulls it to the far end of the pocket,
+        // where it is fully engaged. The box rim closes the pocket's
+        // mouth once the cover is on, so the nut can't drop out.
+        for (sx = [-1, 1])
+            translate([sx * sock_screw_dx, 0, cover_z0 - 0.1]) {
                 cylinder(h = cover_t + 0.2, d = sock_screw_d);
-                cylinder(h = sock_nut_h + 0.1, d = sock_nut_af/cos(30), $fn=6);
+                cylinder(h = sock_nut_depth + 0.1,
+                         d = sock_nut_af / cos(30), $fn = 6);
             }
+
+        // ── USB notch ─────────────────────────────────────────────
+        // The plug overmold stands taller than the box rim, so the cover
+        // gives way above the box's USB opening.
+        translate([-usb_open_w/2, ci_l/2 - 0.5, cover_z0 - 0.1])
+            cube([usb_open_w, cover_l, usb_zc + usb_open_h/2 - cover_z0 + 0.1]);
     }
 }
 

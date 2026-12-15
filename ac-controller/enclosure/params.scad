@@ -9,7 +9,7 @@
 //   wall, so the lens and the IR parts all look out of the same face and
 //   every solder joint stays inside. The cover is a flat plate that
 //   closes the open side, carries the ball socket, and pinches the board
-//   against seats on the standoffs.
+//   by its long edges against seats on the side walls.
 //
 //   The only cable leaving the box is USB-C.
 //
@@ -17,11 +17,12 @@
 //   z = 0   inner face of the aperture wall
 //   +z      into the box, towards the cover and the ball
 //   +y      USB-C end
+//   x       across the board, between the two rows of castellated pins
 //   The camera therefore looks along −z.
 //
 //        −z  ← camera / IR emitter / IR receiver look this way
 //   ┌──────────────────┐  z = −wall   aperture wall (outer face)
-//   │ ▓ camera  ▓ LED  │  z = 0       aperture wall (inner face)
+//   │ ▓LED ▓camera ▓rx │  z = 0       aperture wall (inner face)
 //   │      gap         │              IR parts live in here
 //   │ ┌──────────────┐ │  z = seat_h  board, camera side
 //   │ │    board     │ │
@@ -32,74 +33,119 @@
 //   └────────┬─────────┘  z = ball_cz     cover plate, outer face
 //         ( ball )                        socket cavity is inside the plate
 //        socket_cap
+//
+// The two base parts (ball_post, base_plate) use their own frame: z = 0 is
+// the back of the wall plate, +z points away from the wall.
 
 // ── BOARD: Seeed Studio XIAO ESP32S3 Sense ─────────────────────
 // https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
 // Main PCB plus the Sense expansion board, treated as one block.
-// The camera is on the expansion-board side; the USB-C receptacle and
-// the ESP32 module are on the opposite (main PCB) side.
-board_w  = 21.0;   // PCB width  (X)
-board_l  = 17.5;   // PCB length (Y)
-stack_h  =  6.0;   // expansion-board outer face → main-PCB top face
-cam_h    =  9.0;   // camera lens tip above the expansion-board face
-cam_gap  =  0.4;   // lens tip → inner face of the aperture wall
-cl       =  0.35;  // per-side clearance around the board
+// The camera is on the expansion-board side; the USB-C receptacle, the
+// BOOT/RESET buttons and the antenna's U.FL socket are on the main-PCB
+// side, which faces the cover.
+board_w  = 17.8;   // X: across the pin rows (the USB-C edge)
+board_l  = 21.0;   // Y: along the USB axis (the castellated edges)
+stack_h  =  6.0;   // expansion-board outer face → main-PCB top face (VERIFY)
+cam_h    =  9.0;   // camera lens tip above the expansion-board face (VERIFY)
+cam_gap  =  1.0;   // lens tip → inner face of the aperture wall
+cl       =  0.35;  // board clearance at the ends and against the posts
 
-// USB-C receptacle: sits on the main-PCB top face, centred on the +Y edge
-usb_h    =  3.2;   // connector height above the PCB
-usb_cut_w = 11.0;  // notch width — passes the plug's metal shell
-usb_cut_ch = 2.0;  // chamfer on the outside of the notch, for the plug nose
+// Castellated pins: 7 per long edge, 2.54 mm pitch, assumed centred on
+// board_l. Pin 1 is at the USB end. Only used to place the clamp zone on
+// pins the wiring does not use (see CLAMP ZONE).
+pin_pitch = 2.54;
+
+// USB-C receptacle on the main-PCB top face, centred on the +Y edge
+usb_w    =  9.0;   // receptacle width
+usb_h    =  3.2;   // receptacle height above the PCB
+usb_over =  1.0;   // how far its mouth overhangs the PCB edge
+// The cable's plug overmold has to reach that mouth, so it passes into
+// the wall. Measure your cable: most are 12 × 6.5, chunky ones 15 × 8.
+plug_w   = 12.5;
+plug_h   =  7.0;
+plug_cl  =  0.4;
+usb_open_w = plug_w + 2*plug_cl;   // 13.3
+usb_open_h = plug_h + 2*plug_cl;   //  7.8
+usb_cut_ch = 1.5;                  // chamfer on the outside of the opening
 
 // ── Z LAYOUT ───────────────────────────────────────────────────
 wall      = 2.5;
-seat_h    = cam_h + cam_gap;      //  9.4  board's camera-side face
-board_top = seat_h + stack_h;     // 15.4  board's wiring-side face
+seat_h    = cam_h + cam_gap;      // 10.0  board's camera-side face
+board_top = seat_h + stack_h;     // 16.0  board's wiring-side face
 wire_gap  = 4.0;                  // clearance over the wiring side; must
                                   // exceed usb_h so the connector clears
-stand_top = board_top + wire_gap; // 19.4  box rim = cover's inner face
+stand_top = board_top + wire_gap; // 20.0  box rim = cover's inner face
 pinch     = 0.15;                 // cover pad interference onto the board
+usb_zc    = board_top + usb_h/2;  // 17.6  USB axis
 
-// ── STANDOFFS ──────────────────────────────────────────────────
-// The XIAO has no mounting holes, so the screws pass BESIDE the board,
-// not through it. Each standoff is a full-height post outside the board
-// outline plus a seat that steps inboard under the board's corner.
+// ── CLAMP ZONE ─────────────────────────────────────────────────
+// The board is pinched by its two long (castellated) edges only, between
+// seats below and cover pads above, over one stretch of Y. The corners are
+// avoided on purpose: the BOOT and RESET buttons sit beside the USB-C
+// receptacle and the U.FL antenna socket sits at the far end, and a pad
+// with 0.15 mm of interference would hold a button down or crush the
+// socket. The stretch below covers pins 5–6 (D4/D5 on one edge, D9/D8 on
+// the other), none of which this project wires; D2, D3, 3V3 and GND are
+// all nearer the USB end and stay free for soldering.
+clamp_y0  = -6.8;
+clamp_y1  = -2.6;
+seat_over =  1.0;   // how far the seats reach under the board edge
+pad_over  =  0.8;   // how far the cover pads reach over the board edge
+
+// Gap between each long edge and the side wall. Wires soldered to the
+// castellations run down through it to the IR parts in front of the board.
+side_gap  = 1.5;
+
+// ── COVER SCREW POSTS ──────────────────────────────────────────
+// The XIAO has no mounting holes, so the screws pass beside the board, not
+// through it: four posts sit in the side walls, bulging into the side gap
+// just far enough to locate the board sideways.
 stand_d     = 5.5;    // post diameter
 stand_pilot = 2.5;    // pilot hole — M3 self-taps into PETG
-stand_x     = 7.7;    // ± from centre
-board_edge  = board_l/2 + cl;                  // 9.1
-stand_y     = board_edge + stand_d/2 + 0.35;   // 12.2
-seat_w      = 5.0;    // seat width (X)
-seat_over   = 2.5;    // how far the seat reaches under the board (Y)
+stand_x     = board_w/2 + cl + stand_d/2;   // 12.0
+stand_y     = 8.3;    // ± from centre; clear of the clamp-screw nuts
 
 // ── CAVITY AND SHELL ───────────────────────────────────────────
-ci_w  = board_w + 2*cl;                  // 21.7
-ci_l  = 2 * (stand_y + stand_d/2 + 0.4); // 30.2 — sized by the standoffs
-box_w = ci_w + 2*wall;                   // 26.7
-box_l = ci_l + 2*wall;                   // 35.2
+ci_w  = board_w + 2*side_gap;            // 20.8
+ci_l  = board_l + 2*cl;                  // 21.7
+cover_screw_d  = 3.3;   // M3 clearance
+cover_cb_d     = 6.0;   // counterbore for the head, on the cover's outer face
+cover_cb_h     = 3.0;
+box_w = 2 * (stand_x + cover_cb_d/2 + 0.6);   // 31.2 — counterbores fit
+box_l = ci_l + 2*wall;                        // 26.7
 
 // ── APERTURE WALL FEATURES ─────────────────────────────────────
-// All three optical parts look out of this one face. They sit in the gap
-// between the wall and the board, so they can be placed anywhere on the
-// wall that clears the standoffs — the ends are the roomiest spots.
-cam_hole_d   =  9.0;   // aperture; OV2640 lens barrel ≈ 7 mm
-cam_relief_d = 12.0;   // inner counterbore thins the wall at the lens
-cam_relief_h =  1.2;
-cam_hole_x   =  0;     // camera assumed centred on the board
+// All three optical parts look out of this one face. The IR parts sit in
+// the gap between the wall and the board, one either side of the camera
+// along Y, each in a shallow pocket so nothing stands proud of the floor.
+cam_hole_d   =  9.0;   // aperture; the lens barrel may poke into it
+cam_flare    =  1.0;   // outer chamfer per side, widens the view cone
+cam_hole_x   =  0;     // camera assumed centred on the board (VERIFY)
 cam_hole_y   =  0;
+cam_mod      =  8.5;   // camera module footprint, square — clearance checks only
 
-// IR emitter: through-hole LED, glued in. 5.0 = T-5, 3.0 = T-1.
-ir_led_d  =  5.0;
-ir_led_cl =  0.2;
-ir_led_x  =  0;
-ir_led_y  = -11.5;     // far end, clear of the standoffs
+// IR emitter: through-hole LED pushed in from inside, dome out, flange in a
+// shallow counterbore. 5.0 = T-5, 3.0 = T-1.
+ir_led_d       = 5.0;
+ir_led_cl      = 0.2;
+ir_led_flange  = 5.8;  // T-5 flange; T-1 is 3.8
+ir_led_cb_h    = 0.6;  // counterbore depth for the flange
+ir_led_x       =  0;
+ir_led_y       = -7.7; // −Y end, between the camera and the end wall
 
-// IR receiver: VS1838B, window flush with the wall, body inside the gap
-vs_w  = 5.8;
-vs_h  = 7.4;
-vs_d  = 3.0;
-vs_cl = 0.3;
-vs_x  =  0;
-vs_y  = 11.0;          // USB end, clear of the standoffs and the wall
+// IR receiver: VS1838B, face down in a pocket in the floor, lens over a
+// round window. Its legs leave the bottom edge of the face, parallel to
+// it, so they run along the floor towards ±X and then bend up.
+vs_w   = 5.8;    // face width  (across the legs)        → lies along Y
+vs_h   = 7.4;    // face height (along the legs)         → lies along X
+vs_d   = 3.0;    // body depth behind the face
+vs_cl  = 0.2;
+vs_pocket   = 0.8;   // pocket depth into the floor
+vs_win_d    = 5.2;   // window for the lens dome
+vs_win_off  = 0.6;   // lens offset from body centre, away from the legs
+vs_leg_dir  = 1;     // legs point towards +X (1) or −X (−1)
+vs_x   =  0;
+vs_y   =  7.7;       // +Y end, between the camera and the end wall
 
 // ── COVER PLATE ────────────────────────────────────────────────
 // Thick enough to hold the ball's upper hemisphere as a recess, which
@@ -108,23 +154,14 @@ vs_y  = 11.0;          // USB end, clear of the standoffs and the wall
 cover_w = box_w;
 cover_l = box_l;
 cover_t = 10.0;
-cover_z0 = stand_top;             // 19.4 inner face
-cover_z1 = cover_z0 + cover_t;    // 29.4 outer face
-cover_screw_d  = 3.3;   // M3 clearance
-cover_cb_d     = 6.2;   // counterbore for the head, on the outer face
-cover_cb_h     = 3.0;
-pad_w = seat_w;         // pads sit directly opposite the seats
-pad_l = seat_over;
-pad_y = board_edge - seat_over/2;   // 7.85
-lip_h  = 1.0;           // registration lip, ±X walls only
-lip_t  = 1.0;
-lip_cl = 0.2;
-lip_y  = 5.0;           // half-length of each lip segment
+cover_z0 = stand_top;             // 20.0 inner face
+cover_z1 = cover_z0 + cover_t;    // 30.0 outer face
 
 // ── BALL AND SOCKET ────────────────────────────────────────────
 // Two-piece clamp: the cover holds the upper hemisphere, socket_cap
 // takes a band below the equator, two M3 screws pull them together.
-// Nothing flexes — with the cap off the ball drops straight in.
+// The cap is captive on the ball-post: it goes on over the post's foot
+// before the post is screwed to the wall plate.
 ball_d  = 15.0;
 ball_r  = ball_d/2;
 ball_cl = 0.15;
@@ -133,29 +170,50 @@ sock_roof = cover_t - (ball_r + ball_cl);  // 2.35 material over the ball
 sock_gap  = 1.6;    // parting gap; the screws preload against the ball
 sock_od   = 21.0;   // socket cap body diameter
 // Cap seat: the throat sets the tilt range. Bigger = more tilt, less grip.
+// It must stay between the post's widest point and the ball.
 sock_throat_d = 13.5;
 sock_flare_d  = 20.0;
 sock_flare_h  =  3.0;
-// Clamp screws, along ±Y so they stay inside the cover's footprint
+// Clamp screws along ±X, over the side walls, clear of the USB opening
 sock_screw_d  = 3.4;
-sock_screw_dy = 11.5;
+sock_screw_dx = 11.0;
+sock_lobe_d   = 8.6;   // cap lobe around each screw
 sock_nut_af   = 5.6;   // press-fit pocket for an M3 nut (5.5 across flats)
-sock_nut_h    = 2.6;
-sock_cb_d     = 6.4;   // counterbore for the screw head, under the cap
+sock_nut_depth = 4.6;  // pocket depth; the nut is pulled to the far end
+sock_cb_d     = 6.4;   // counterbore for the screw head, in the cap
 sock_cb_h     = 3.0;
 
-// ── T-BASE (wall bracket) — unchanged ──────────────────────────
+// ── BASE: wall plate + separate ball-post ──────────────────────
+// Plate and visible post geometry are unchanged from the one-piece base;
+// the post now ends in a D-shaped spigot that drops into a matching recess
+// in the plate, and an M3 flat-head screw from the back pulls it down.
 plate_l  = 50.0;
 plate_w  = 24.0;
 plate_t  =  6.0;
-mount_d     =  4.5;
-mount_cb_d  = 10.0;
+mount_d     =  4.5;    // Spax #8 clearance
+mount_cb_d  = 10.0;    // wafer-head recess on the front face
 mount_cb_h  =  1.0;
 mount_dx    = 17.0;
-post_d_base = 12.0;
-post_d_top  =  7.0;
-post_clear  = 10.0;
-ball_z_base = plate_t + post_clear + ball_r;
+post_d_base = 12.0;    // post diameter at the plate — must pass the throat
+post_d_top  =  7.0;    // post diameter where it meets the ball
+post_clear  = 10.0;    // plate face → bottom of the ball
+ball_z_base = plate_t + post_clear + ball_r;   // 23.5
+
+// A 45° fillet where the post meets the ball lets ball_post print with no
+// supports and stiffens the neck, but it stands outside the ball's radius
+// and reaches the cap's throat sooner: about 28° of tilt instead of 34°.
+ball_fillet = false;
+
+spigot_h    = 2.0;     // depth the post's foot sinks into the plate
+spigot_flat = 5.0;     // D-flat distance from the axis; stops it turning
+spigot_cl   = 0.15;    // recess clearance per side
+spigot_gap  = 0.1;     // post's shoulder stands this far off the plate, so
+                       // the screw pulls the foot's whole end face down on
+                       // the recess floor rather than the thin shoulder
+post_pilot  = 2.5;     // M3 self-taps into the post
+post_pilot_h = 13.0;   // pilot depth from the spigot's end face
+csk_d       = 6.4;     // M3 flat-head countersink, back face of the plate
+csk_hole_d  = 3.4;
 
 // ── GLOBAL RENDER QUALITY ──────────────────────────────────────
 $fn = 64;   // 32 for fast preview, 128 for final STL export

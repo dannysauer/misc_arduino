@@ -2,10 +2,14 @@
 //
 // Bolts to the outer face of the cover with two M3 screws, trapping the
 // ball between the cover's recess and this seat. Loosen to aim, tighten
-// to lock, remove entirely to take the mount off the ball.
+// to lock, unscrew to take the box off the mount.
+//
+// The cap is CAPTIVE on the ball-post: its throat passes the post (and the
+// post's foot) but not the ball, so it has to go on over the foot before
+// the post is screwed to the wall plate. See specs.md, "Assembly order".
 //
 // The seat is a spherical band that ends at a throat; below the throat a
-// cone flares away so the base's post can tilt without fouling.
+// cone flares away so the post can tilt without fouling.
 //
 // PRINT ORIENTATION: wide (flared) face DOWN on the bed. No supports —
 //   the flare narrows as it rises and the seat above it is shallower
@@ -26,13 +30,13 @@ cap_z1 = cap_z0 + cap_h;       // outer face
 
 module socket_cap() {
     difference() {
-        // ── Body: stadium shape spanning both screws ──────────────
+        // ── Body: round centre plus a lobe round each screw ───────
         hull() {
             translate([0, 0, cap_z0])
                 cylinder(h=cap_h, d=sock_od);
-            for (sy = [-1, 1])
-                translate([0, sy * sock_screw_dy, cap_z0])
-                    cylinder(h=cap_h, d=9);
+            for (sx = [-1, 1])
+                translate([sx * sock_screw_dx, 0, cap_z0])
+                    cylinder(h=cap_h, d=sock_lobe_d);
         }
 
         // ── Spherical seat ────────────────────────────────────────
@@ -45,8 +49,8 @@ module socket_cap() {
                      d1 = sock_throat_d, d2 = sock_flare_d);
 
         // ── Screw holes, counterbored from the outer face ─────────
-        for (sy = [-1, 1])
-            translate([0, sy * sock_screw_dy, cap_z0 - 1]) {
+        for (sx = [-1, 1])
+            translate([sx * sock_screw_dx, 0, cap_z0 - 1]) {
                 cylinder(h = cap_h + 2, d = sock_screw_d);
                 translate([0, 0, cap_h + 1 - sock_cb_h])
                     cylinder(h = sock_cb_h + 1, d = sock_cb_d);
