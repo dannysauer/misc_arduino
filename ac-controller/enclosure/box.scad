@@ -1,9 +1,10 @@
 // box.scad — open-backed shell that holds the board and the optics
 //
 // The closed face (the "aperture wall", at −Z) points at the AC unit and
-// carries the camera, IR emitter and IR receiver holes. The board rests by
-// its two long edges on seats on the side walls, camera side facing the
-// aperture wall; the cover plate bolts into four posts and pinches it.
+// carries the camera, IR emitter and IR receiver holes. The board goes in
+// camera-first and rests on two seats at its USB end, one per long edge;
+// the cover plate bolts into four posts and presses the board's flat back
+// down onto them.
 //
 // The XIAO has no mounting holes, so the screws run beside the board:
 // the posts sit in the side walls and bulge into the cavity just far
@@ -25,11 +26,14 @@ module post(sx, sy) {
     // Fill the nook between the post and the end wall so no thin slot is
     // left in the corner
     x0 = board_w/2 + cl;
-    translate([sx > 0 ? x0 : -ci_w/2, sy > 0 ? stand_y : -ci_l/2, 0])
-        cube([ci_w/2 - x0, ci_l/2 - stand_y, stand_top]);
+    y_end = sy > 0 ? ci_y1 : ci_y0;
+    translate([sx > 0 ? x0 : -ci_w/2, min(sy * stand_y, y_end), 0])
+        cube([ci_w/2 - x0, abs(y_end - sy * stand_y), stand_top]);
 }
 
-// Seat under one long edge of the board. sx ∈ {−1, +1}.
+// Seat under one long edge of the board, at the USB end. sx ∈ {−1, +1}.
+// A column from the floor up to the PCB's component face, either side of
+// the camera and outboard of the buttons.
 module seat(sx) {
     x0 = board_w/2 - seat_over;
     translate([sx > 0 ? x0 : -ci_w/2, clamp_y0, 0])
@@ -44,8 +48,8 @@ module box() {
                 translate([-box_w/2, -box_l/2, -wall])
                     cube([box_w, box_l, wall + stand_top]);
                 // ── Cavity ────────────────────────────────────────
-                translate([-ci_w/2, -ci_l/2, 0])
-                    cube([ci_w, ci_l, stand_top + 1]);
+                translate([-ci_w/2, ci_y0, 0])
+                    cube([ci_w, ci_y1 - ci_y0, stand_top + 1]);
             }
             for (sx = [-1, 1]) {
                 seat(sx);
@@ -60,10 +64,10 @@ module box() {
 
         // ── Camera aperture ───────────────────────────────────────
         // Straight bore with a flared mouth, so the view cone clears the
-        // wall even if the lens ends up further back than cam_h predicts.
-        translate([cam_hole_x, cam_hole_y, -wall - 0.1])
+        // wall even if the camera doesn't sit quite where the model says.
+        translate([cam_x, cam_y, -wall - 0.1])
             cylinder(h = wall + 0.2, d = cam_hole_d);
-        translate([cam_hole_x, cam_hole_y, -wall - 0.01])
+        translate([cam_x, cam_y, -wall - 0.01])
             cylinder(h = cam_flare + 0.01,
                      d1 = cam_hole_d + 2*cam_flare, d2 = cam_hole_d);
 
@@ -89,11 +93,12 @@ module box() {
 
         // ── USB-C opening (+Y wall) ───────────────────────────────
         // Sized for the cable's plug overmold, which has to pass into the
-        // wall to reach the receptacle. Open to the rim; the cover carries
-        // a matching notch above it.
+        // wall to reach the receptacle. Open to the rim, so the cover
+        // closes it (cover.scad notches itself if the plug stands taller
+        // than the rim).
         usb_z0 = usb_zc - usb_open_h/2;
-        translate([-usb_open_w/2, ci_l/2 - 0.1, usb_z0])
-            cube([usb_open_w, wall + 0.2, stand_top]);
+        translate([-usb_open_w/2, ci_y1 - 0.1, usb_z0])
+            cube([usb_open_w, box_l/2 - ci_y1 + 0.2, stand_top]);
         // Chamfered mouth, so the plug finds the opening by feel
         hull() {
             translate([-usb_open_w/2 - usb_cut_ch, box_l/2, usb_z0 - usb_cut_ch])
@@ -101,6 +106,11 @@ module box() {
             translate([-usb_open_w/2, box_l/2 - usb_cut_ch, usb_z0])
                 cube([usb_open_w, 0.01, stand_top]);
         }
+
+        // ── Antenna slot (−Y wall) ────────────────────────────────
+        // In line with the U.FL socket, open to the rim
+        translate([ufl_x - ant_slot_w/2, -box_l/2 - 0.1, ant_slot_z0])
+            cube([ant_slot_w, box_l/2 + ci_y0 + 0.2, stand_top]);
     }
 }
 

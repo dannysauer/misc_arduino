@@ -55,12 +55,16 @@ section_png() {
     : > "$tmp/scene.scad"
     for pair in box:DodgerBlue cover:DeepSkyBlue socket_cap:LightSlateGray \
                 board:ForestGreen camera:DimGray usb_receptacle:Silver \
-                usb_plug:#444444 ir_led:Plum receiver:#222222 \
+                usb_plug:#444444 antenna_lead:Gold ir_led:Plum receiver:#222222 \
                 ball_post:SaddleBrown base_plate:Peru; do
         item="${pair%%:*}"; col="${pair##*:}"
-        openscad --export-format binstl -o "$tmp/$item.stl" \
+        # An item lying wholly in the cut-away half exports nothing, and
+        # openscad fails on an empty export: leave it out of the scene.
+        if openscad --export-format binstl -o "$tmp/$item.stl" \
             -D section=true -D "only=\"$item\"" assembly.scad >/dev/null 2>&1
-        echo "color(\"$col\") import(\"$tmp/$item.stl\");" >> "$tmp/scene.scad"
+        then
+            echo "color(\"$col\") import(\"$tmp/$item.stl\");" >> "$tmp/scene.scad"
+        fi
     done
     png assembly_section "$tmp/scene.scad" 90,0,90
     rm -rf "$tmp"

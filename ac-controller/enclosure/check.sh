@@ -7,9 +7,9 @@
 # 2. Runs the interference tests in checks.scad. Each must come out empty
 #    or zero-volume: parts that rest on each other (cover on the box rim,
 #    board on its seats, LED flange in its counterbore) share a face, and
-#    that is contact, not a collision. "pads_reach" is the exception: the
-#    cover pads are meant to bite into the board by `pinch`, so it must
-#    show real overlap.
+#    that is contact, not a collision. "pads_reach" and "seats_reach" are
+#    the exceptions: the cover pads are meant to bite into the board by
+#    `pinch`, and the seats must meet it, so both must show real overlap.
 # 3. Sweeps the ball joint to find how far it tilts before the post or the
 #    plate touches anything.
 # 4. Prints the numbers that decide whether the socket cap is captive.
@@ -86,7 +86,8 @@ done
 
 echo "── Interference (must be clear, or touching only) ──"
 for t in box_cover cover_cap box_cap board camera usb_receptacle usb_plug \
-         ir_led receiver led_camera rx_camera post_plate post_tilt plate_tilt; do
+         antenna_lead lead_board ir_led receiver led_camera rx_camera ir_board \
+         post_plate post_tilt plate_tilt; do
     r=$(probe -D "test=\"$t\"")
     case "$r" in
         empty)    echo "  $t: clear" ;;
@@ -98,6 +99,11 @@ r=$(probe -D 'test="pads_reach"')
 case "$r" in
     HIT*) echo "  pads_reach: pads bite the board by ${r#HIT } (as intended)" ;;
     *)    echo "  pads_reach: $r — pads don't reach the board  ← FAIL"; fail=1 ;;
+esac
+r=$(probe -D 'test="seats_reach"')
+case "$r" in
+    HIT*) echo "  seats_reach: the board lands on the seats" ;;
+    *)    echo "  seats_reach: $r — the seats don't meet the board  ← FAIL"; fail=1 ;;
 esac
 
 echo "── Tilt range (first angle where the base hits anything) ──"

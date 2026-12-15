@@ -55,6 +55,7 @@ if (show_mocks) {
     cut("camera", "DimGray", 0.9) mock_camera();
     cut("usb_receptacle", "Silver", 0.9) mock_usb_receptacle();
     cut("usb_plug", "Black", 0.8) mock_usb_plug();
+    cut("antenna_lead", "Gold", 0.9) { mock_ufl_plug(); mock_antenna_lead(); }
     cut("ir_led", "Plum", 0.9) mock_ir_led();
     cut("receiver", "Black", 0.9) mock_receiver();
 }

@@ -80,27 +80,39 @@ Adjust the entity ID to match the actual Z-wave outlet entity.
 - The ball-post is separate from the plate so the socket cap can be threaded
   on over the post's foot; after that the cap is captive. The invariant is
   `post_d_base < sock_throat_d < ball_d` — `check.sh` prints it
-- The board mounts camera-side-down facing the aperture wall, so the optics
-  look out and every solder joint stays inside. Only external cable is USB-C
-- Board orientation: 17.8 mm across the pin rows (the USB-C edge, X) by 21 mm
-  along the USB axis (Y). An earlier revision had these swapped
-- The XIAO has no mounting holes. It's pinched by its two long castellated
-  edges between seats on the side walls and two pads on the cover
-  (`pinch` = 0.15 mm interference), over pins 5–6 only. The corners are
-  avoided on purpose: BOOT/RESET are believed to sit beside the USB-C and the
-  U.FL socket at the far end. Cover screws go into posts in the side walls,
-  beside the board
+- Board dimensions come from Seeed's STEP model (XIAO ESP32S3 Sense v24),
+  which the user uploaded. Everything is on one face of the main PCB: USB-C
+  (mid-mount), BOOT/RESET, shield, U.FL, and the expansion board stacked on
+  top with the camera folded over the USB end. The other face (the "back")
+  is flat. Main PCB 17.78 × 20.95 × 1.25; lens tip 13.96 above the back;
+  lens axis (0.64, 6.95) from the PCB centre
+- The board mounts camera-first facing the aperture wall, so the optics look
+  out and every solder joint stays inside. The cover presses the flat back
+- The XIAO has no mounting holes, and the expansion board covers the
+  component face to within 0.5 mm of both long edges except at the USB end.
+  So the clamp is there: two seat columns from the floor meet the long-edge
+  strips over pin 1 (D0 / 5V, both unwired), outboard of the buttons, and two
+  cover pads press the back opposite them (`pinch` = 0.15 mm). A back-stop on
+  the cover at the far end stands 0.05 mm off the back. Cover screws go into
+  posts in the side walls, beside the board
 - The USB plug's overmold must reach into the end wall, so the opening is
-  sized for the overmold (`plug_w`/`plug_h`) and the cover has a notch above it
-- IR LED and VS1838B sit in shallow pockets in the aperture wall, either side
-  of the camera along Y. The VS1838B's legs leave the bottom of its face, so
-  it lies face down with its legs along the floor
-- All parametric OpenSCAD; **all** dimensions live in `params.scad`. Values
-  marked `VERIFY` are estimates — see "Before you print" in specs.md
-- `mocks.scad` holds envelopes for the bought parts; `checks.scad` +
-  `check.sh` intersect them with the printed parts, count shells, sweep the
-  tilt range and print the captivity numbers. **Run `./check.sh` after any
-  geometry change.** Zero-volume overlaps count as touching, not collisions
+  sized for the overmold (`plug_w`/`plug_h`). It's open to the rim; the cover
+  only notches itself if the plug stands taller than the rim
+- The U.FL socket is near the far end, under the expansion board. A slot in
+  the far end wall, open to the rim, lets the antenna lead run straight out
+- IR LED and VS1838B sit side by side in shallow pockets in the far half of
+  the aperture wall; the camera takes the USB half. The VS1838B's legs leave
+  the bottom of its face, so it lies face down with its legs along the floor
+- No microSD card: in the model an inserted card overhangs the USB end by
+  3.1 mm and would hit the end wall
+- All parametric OpenSCAD; **all** dimensions live in `params.scad`
+- `mocks.scad` builds the board from the STEP parts' bounding boxes, kept in
+  the STEP frame and moved into the box by `from_step()`. They were checked
+  to enclose every surface point of the real model (card excluded).
+  `checks.scad` + `check.sh` intersect the mocks with the printed parts,
+  count shells, sweep the tilt range and print the captivity numbers. **Run
+  `./check.sh` after any geometry change.** Zero-volume overlaps count as
+  touching, not collisions; `pads_reach` and `seats_reach` must overlap
 - Full details in [enclosure/specs.md](enclosure/specs.md)
 - Render STLs: `cd enclosure && ./render.sh`; previews: `./render.sh previews`
   (uses `xvfb-run` when there's no display). STLs go to `enclosure/stl/`
@@ -113,10 +125,11 @@ Adjust the entity ID to match the actual Z-wave outlet entity.
   Reinstall with `sudo apt-get update && sudo apt-get install -y openscad
   xvfb`, and check the exit status rather than grepping the output, which
   once hid a "command not found"
-- Seeed's site (wiki, product page, DXF drawings) isn't reachable from the
-  cloud sandbox, so board dimensions came from memory. If network access to
-  `files.seeedstudio.com` is ever added, check the parameters against the
-  XIAO ESP32S3 Sense DXF
+- Seeed's site isn't reachable from the cloud sandbox. The STEP model came in
+  as an upload and isn't in the repo (it's large and Seeed's). To inspect it
+  again, read it with OpenCascade (`pip install cadquery-ocp` in a venv; walk
+  the XCAF tree with `TDF_ChildIterator`, since this OCP build has no
+  `TDF_LabelSequence`)
 
 ## Known TODOs
 
@@ -124,18 +137,13 @@ Adjust the entity ID to match the actual Z-wave outlet entity.
 - [ ] Calibrate LED_REGIONS pixel coordinates (in `ac_display_reader.py`)
 - [ ] Compile and flash the firmware once (config validates; never compiled)
 - [ ] Test-print enclosure and adjust `cl` (fit clearance) if board is tight
-- [ ] Verify `stack_h` (6.0 mm) and `cam_h` (9.0 mm) against the real board —
-      these were estimated, and they set the box height and whether the pads
-      reach the board. Seeed's listed 15 mm total suggests they're high
-- [ ] Confirm `cam_hole_x` / `cam_hole_y` sit over the actual lens (currently
-      assumes the camera is centred on the board; depends on how the flex
-      cable is folded)
+- [ ] Check the real camera's position against `lens_h`, `cam_x`, `cam_y`.
+      It hangs on a folded flex, so it may not sit exactly where Seeed's
+      model puts it
 - [ ] Check the socket grips firmly once printed; if it slips under load,
       reduce `sock_throat_d` for more wrap around the ball (keep it above
       `post_d_base`, or the cap can't be fitted)
-- [ ] Confirm the clamp stretch (`clamp_y0`..`clamp_y1`) is bare PCB on both
-      faces, and that BOOT/RESET/U.FL really are where the design assumes
-- [ ] Decide where the U.FL antenna goes (inside costs range; outside needs a
-      slot)
+- [ ] Check the board doesn't rock in the clamp; it's held at the USB end
+      only, with a back-stop at the far end
 - [ ] Measure the USB cable's overmold and the VS1838B against `plug_*` and
       `vs_*`
