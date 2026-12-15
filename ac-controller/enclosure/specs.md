@@ -222,9 +222,8 @@ The two base parts have their own frame: `z = 0` is the back of the plate and
 | `post_d_base` | 12.0 mm | widest part of the post; must stay under `sock_throat_d` |
 | `sock_throat_d` | 13.5 mm | **bigger = more tilt, less grip; must stay under `ball_d`** |
 
-The ball tilts at least 25° in any direction before the post meets the cap's
-throat, plus free rotation about the post. `check.sh` reports the exact
-figure.
+The ball tilts 34° in any direction before the post meets the cap's throat
+(`check.sh` measures it), plus free rotation about the post.
 
 ## Modification guide
 
