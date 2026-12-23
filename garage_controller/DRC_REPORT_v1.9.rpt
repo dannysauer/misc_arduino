@@ -1,0 +1,217 @@
+** Drc report for garage_controller_final.kicad_pcb **
+** Created on 2026-12-23T01:45:38 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 57 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(157.2600 mm, 58.9000 mm): Segment of Q4 on F.Silkscreen
+    @(157.4000 mm, 64.0000 mm): Reference field of Q4
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(157.4000 mm, 77.0000 mm): Reference field of Q5
+    @(157.2600 mm, 71.9000 mm): Segment of Q5 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(157.2600 mm, 45.9000 mm): Segment of Q3 on F.Silkscreen
+    @(157.4000 mm, 51.0000 mm): Reference field of Q3
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(157.2600 mm, 32.9000 mm): Segment of Q2 on F.Silkscreen
+    @(157.4000 mm, 38.0000 mm): Reference field of Q2
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(157.2600 mm, 19.9000 mm): Segment of Q1 on F.Silkscreen
+    @(157.4000 mm, 25.0000 mm): Reference field of Q1
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(158.0000 mm, 104.8000 mm): PCB text 'LED +12V BYPASSES PCB' on F.Silkscreen
+    @(150.2000 mm, 102.0000 mm): PCB text 'MOSFET TABS = LIVE DRAINS' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(170.0000 mm, 110.0000 mm): Circle of MH4 on F.Silkscreen
+    @(166.0000 mm, 112.2000 mm): PCB text 'REV 1.9 THT' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(157.4000 mm, 90.0000 mm): Reference field of Q6
+    @(157.2600 mm, 84.9000 mm): Segment of Q6 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(166.2000 mm, 87.4000 mm): Segment of J5 on F.Silkscreen
+    @(174.2000 mm, 90.0000 mm): Footprint text of J5 (WIRE OUT ->)
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(174.2000 mm, 77.0000 mm): Footprint text of J4 (WIRE OUT ->)
+    @(166.2000 mm, 74.4000 mm): Segment of J4 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(36.0000 mm, 86.2000 mm): Reference field of U2
+    @(35.0000 mm, 85.8000 mm): PCB text 'U2 ESPHOME + LIPO UPS' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(34.0000 mm, 47.8000 mm): PCB text 'U1 WLED' on F.Silkscreen
+    @(36.0000 mm, 48.2000 mm): Reference field of U1
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(82.5000 mm, 12.4000 mm): PCB text 'DOORS: D1 G D2 G D3 G' on F.Silkscreen
+    @(82.5000 mm, 11.7000 mm): Footprint text of J2 (^ WIRE)
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(108.0000 mm, 13.2000 mm): PCB text 'GARAGE AUTOMATION CONTROLLER - THT REV 1.9' on F.Silkscreen
+    @(82.5000 mm, 12.4000 mm): PCB text 'DOORS: D1 G D2 G D3 G' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(97.6000 mm, 10.0000 mm): Segment of J2 on F.Silkscreen
+    @(108.0000 mm, 13.2000 mm): PCB text 'GARAGE AUTOMATION CONTROLLER - THT REV 1.9' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(87.0000 mm, 31.5000 mm): Reference field of C7
+    @(87.2000 mm, 31.5000 mm): Reference field of R23
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(77.0000 mm, 31.5000 mm): Reference field of C6
+    @(77.2000 mm, 31.5000 mm): Reference field of R22
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(146.0000 mm, 90.0000 mm): Footprint R12
+[lib_footprint_mismatch]: Footprint 'TO220_3_Vertical_GDS' does not match copy in library 'GarageController'
+    Local override; warning
+    @(154.0000 mm, 64.0000 mm): Footprint Q4
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(80.0000 mm, 24.5000 mm): Footprint R20
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(113.0000 mm, 79.6900 mm): Footprint R17
+[lib_footprint_mismatch]: Footprint 'D_DO41_P10.16_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(64.0000 mm, 24.0000 mm): Footprint D1
+[lib_footprint_mismatch]: Footprint 'TO220_3_Vertical_GDS' does not match copy in library 'GarageController'
+    Local override; warning
+    @(154.0000 mm, 77.0000 mm): Footprint Q5
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(146.0000 mm, 77.0000 mm): Footprint R11
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(113.0000 mm, 53.6900 mm): Footprint R15
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(113.0000 mm, 63.8500 mm): Footprint R16
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(95.0000 mm, 31.5000 mm): Footprint R24
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(146.0000 mm, 38.0000 mm): Footprint R8
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(70.0000 mm, 24.5000 mm): Footprint R19
+[lib_footprint_mismatch]: Footprint 'TO220_3_Vertical_GDS' does not match copy in library 'GarageController'
+    Local override; warning
+    @(154.0000 mm, 51.0000 mm): Footprint Q3
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(113.0000 mm, 89.8500 mm): Footprint R18
+[lib_footprint_mismatch]: Footprint 'C_Disc_P2.54_Vertical' does not match copy in library 'GarageController'
+    Local override; warning
+    @(130.0000 mm, 84.7700 mm): Footprint C3
+[lib_footprint_mismatch]: Footprint 'TO220_3_Vertical_GDS' does not match copy in library 'GarageController'
+    Local override; warning
+    @(154.0000 mm, 25.0000 mm): Footprint Q1
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(85.0000 mm, 31.5000 mm): Footprint R23
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(146.0000 mm, 64.0000 mm): Footprint R10
+[lib_footprint_mismatch]: Footprint 'C_Disc_P2.54_Vertical' does not match copy in library 'GarageController'
+    Local override; warning
+    @(130.0000 mm, 58.7700 mm): Footprint C2
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(113.0000 mm, 27.6900 mm): Footprint R13
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(146.0000 mm, 51.0000 mm): Footprint R9
+[lib_footprint_mismatch]: Footprint 'TO220_3_Vertical_GDS' does not match copy in library 'GarageController'
+    Local override; warning
+    @(154.0000 mm, 90.0000 mm): Footprint Q6
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(146.0000 mm, 25.0000 mm): Footprint R7
+[lib_footprint_mismatch]: Footprint 'C_Disc_P2.54_Vertical' does not match copy in library 'GarageController'
+    Local override; warning
+    @(130.0000 mm, 32.7700 mm): Footprint C1
+[lib_footprint_mismatch]: Footprint 'TO220_3_Vertical_GDS' does not match copy in library 'GarageController'
+    Local override; warning
+    @(154.0000 mm, 38.0000 mm): Footprint Q2
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(90.0000 mm, 24.5000 mm): Footprint R21
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(75.0000 mm, 31.5000 mm): Footprint R22
+[lib_footprint_mismatch]: Footprint 'D_DO41_P10.16_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(64.0000 mm, 94.0000 mm): Footprint D2
+[lib_footprint_mismatch]: Footprint 'R_Axial_P5.08_HandSolder' does not match copy in library 'GarageController'
+    Local override; warning
+    @(113.0000 mm, 37.8500 mm): Footprint R14
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(166.2000 mm, 87.4000 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(166.2000 mm, 92.6000 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(10.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(67.4000 mm, 10.0000 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(10.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(97.6000 mm, 10.0000 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(166.2000 mm, 74.4000 mm): Segment of J4 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(166.2000 mm, 79.6000 mm): Segment of J4 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 115.0000 mm): Segment on Edge.Cuts
+    @(67.4000 mm, 105.2000 mm): Segment of J1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 115.0000 mm): Segment on Edge.Cuts
+    @(87.6000 mm, 105.2000 mm): Segment of J1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 115.0000 mm): Segment on Edge.Cuts
+    @(77.5000 mm, 114.6000 mm): Footprint text of J1 (v)
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(166.2000 mm, 22.4000 mm): Segment of J3 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(175.0000 mm, 10.0000 mm): Segment on Edge.Cuts
+    @(166.2000 mm, 42.6000 mm): Segment of J3 on F.Silkscreen
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

@@ -1,34 +1,59 @@
-# Garage Automation Controller — v1.8 Through-Hole Routing Fix
+# Garage automation controller, v1.9
 
-This revision is the fabrication-check candidate requested after the v1.7 draft review.
+This carrier board connects two Adafruit ESP32 Feather V2 modules to a garage's lights and door sensors. One Feather runs WLED and drives a 12 V RGBW strip. The other runs ESPHome, drives two 12 V white strips, and reads three door contacts.
 
-## Intentional simplifications
+The strips are the plain analog kind, so each one shows a single color at a time. The board only switches their return wires. The +12 V supply goes from the power supply through a fuse to the strip and never touches this board.
 
-- The carrier no longer duplicates STEMMA QT / Qwiic connectors. Use the ESPHome Feather U2 onboard connector directly.
-- The Feather V2 switches power to its onboard QT connector under firmware control. If a sensor is detected but remains unpowered in ESPHome, verify that the board-specific NeoPixel/I2C power control is driven high.
-- The two USB service jumpers were removed. D1 and D2 remain as Schottky feeds from ATX +5 V to each Feather VBUS, which blocks USB from back-feeding the ATX rail when the PSU is off. **Power off the ATX supply before connecting either Feather USB-C port.**
-- All carrier-board electrical components are through-hole. The Feather modules themselves contain factory-assembled SMD parts.
+Nobody has built v1.9 yet. It passes KiCad's design checks, but treat the first board as a prototype.
 
-## Routing corrections
+![Top view of the bare board: Feather positions on the left, LiPo area in the center, drivers and MOSFETs on the right](board_top.png)
 
-- Moved the LiPo zip-tie slots next to the battery body, outside both Feather and driver footprints.
-- Re-fanned every Feather signal away from its header row before traveling laterally.
-- Rebuilt the door-input routes so no track runs along or across adjacent Feather header pads.
-- Reoriented the input pull-down resistors so their signal pads line up with the TC4427A input pins.
-- Reduced TO-220 pad diameter from 2.4 mm to 2.0 mm on 2.54 mm pitch.
-- Added 1.5 mm drain necks before widening the switched-return traces to 3.0 mm.
-- Moved F1 left of J1 so the +5 V input route cannot cross the three J1 ground pads.
-- Routed the high-current source returns into a dedicated 3 mm B.Cu trunk.
-- Right-edge terminal footprints are native vertical-pad footprints with the housing and `WIRE OUT ->` marking pointing outside the board.
+## Connections
 
-## Refill and native DRC
+| Connector | Wire to |
+| --- | --- |
+| J1 | ATX +5 V on pin 1, then three grounds |
+| J2 | Door contacts: D1, GND, D2, GND, D3, GND |
+| J3 | RGBW strip returns: W, B, G, R |
+| J4, J5 | White strip 1 and 2 returns |
 
-1. Open `garage_controller_final.kicad_pro` in KiCad 10.0.3.
-2. Press **B** to refill both GND zones.
-3. Save the project.
-4. Run **Inspect → Design Rules Checker** with errors and warnings included.
-5. Inspect the right-edge terminal footprints on F.Fab/F.SilkS and confirm the `WIRE OUT ->` side faces outside the board. The custom terminal footprints intentionally have no 3D models.
-6. Confirm the exact drill, pitch, body size, and wire-entry geometry against the screw terminals you own.
-7. Send the resulting DRC report back for the next pass.
+Pin 1 is the square pad on each connector.
 
-The included custom report is a geometry/connectivity screen, not a replacement for KiCad DRC.
+The board can't switch the power supply on or off. It expects an ATX supply that's already running, for example one with PS_ON# (green) wired to ground.
+
+## GPIO assignments
+
+| Feather | Function | GPIO |
+| --- | --- | ---: |
+| U1, WLED | Red | 27 |
+| U1, WLED | Green | 25 |
+| U1, WLED | Blue | 26 |
+| U1, WLED | White | 33 |
+| U2, ESPHome | White strip 1 | 27 |
+| U2, ESPHome | White strip 2 | 26 |
+| U2, ESPHome | Door 1 | 34 |
+| U2, ESPHome | Door 2 | 39 |
+| U2, ESPHome | Door 3 | 36 |
+
+LED outputs are active high. The door inputs have pull-ups on the board, so a closed contact reads low.
+
+## Before you order boards
+
+1. Open `garage_controller_final.kicad_pro` in KiCad 10 and run the design rules checker. Expect no errors and no unconnected items. The remaining warnings cover silkscreen overlaps and local footprint differences.
+2. Compare your screw terminals with the 5.00 mm footprints, including body size and wire direction.
+3. Order 2 oz copper. The white channel can carry about 6 A for two 16.4 ft strips, and the ground return carries every channel at once.
+
+## Before you plug in USB
+
+> **Warning:** Turn off the ATX supply before connecting USB-C to either Feather. D1 and D2 stop USB from feeding the ATX rail, but they don't stop the ATX rail from feeding a USB port.
+
+After the first flash, over-the-air updates avoid the problem.
+
+## More detail
+
+- [Bill of materials](BOM.md)
+- [Assembly notes](ASSEMBLY_NOTES.md), including MOSFET orientation and heat sinks
+- [Design changes in v1.9 and v1.8](DRC_FIX_NOTES.md)
+- [Powering sensors from U2's STEMMA QT connector](QWIIC_FIRMWARE_NOTE.md)
+- [Cover plate text](COVER_PLATE_WARNING.txt)
+- [DRC report](DRC_REPORT_v1.9.rpt) and [ERC report](ERC_REPORT_v1.9.rpt) from KiCad 10.0.9

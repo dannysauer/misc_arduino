@@ -1,10 +1,11 @@
-# Assembly BOM — v1.8 Through-Hole
+# Assembly BOM — v1.9 Through-Hole
 
 | References | Qty | Value / function | Package / notes |
 |---|---:|---|---|
 | U1, U2 | 2 | Adafruit ESP32 Feather V2 w.FL, 8 MB flash + 2 MB PSRAM | Feather headers/sockets |
 | U3–U5 | 3 | TC4427A dual non-inverting MOSFET driver | **PDIP-8**, 7.62 mm row; sockets recommended |
 | Q1–Q6 | 6 | CSD18511KCS | TO-220, pin 1 G / 2 D-tab / 3 S |
+| HS1–HS6 | 6 | Heat sink for Q1–Q6 | Optional, not on the schematic; see the assembly notes for clearance |
 | R1–R6 | 6 | 22 Ω | Axial, 1/4 W, 5.08 mm pitch |
 | R7–R18, R22–R24 | 15 | 10 kΩ | Axial, 1/4 W, 5.08 mm pitch |
 | R19–R21 | 3 | 1 kΩ | Axial, 1/4 W, 5.08 mm pitch |

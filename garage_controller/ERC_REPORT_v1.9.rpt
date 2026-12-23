@@ -1,0 +1,327 @@
+ERC report (2026-12-23T01:45:22, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(22.92 mm, 185.35 mm): Symbol J2 Pin 1 [1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(24.92 mm, 52.81 mm): Symbol J1 Pin 1 [1, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(28.00 mm, 179.00 mm): Symbol J2 [Conn_01x06]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(30.00 mm, 49.00 mm): Symbol J1 [Conn_01x04]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(39.19 mm, 77.00 mm): Symbol D1 Pin 1 [K, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(39.19 mm, 118.00 mm): Symbol D2 Pin 1 [K, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(43.00 mm, 77.00 mm): Symbol D1 [D]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(43.00 mm, 118.00 mm): Symbol D2 [D]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(58.19 mm, 43.00 mm): Symbol F1 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(62.00 mm, 43.00 mm): Symbol F1 [Fuse]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(64.30 mm, 96.08 mm): Symbol U1 Pin 4 [GND, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(64.30 mm, 139.62 mm): Symbol U2 Pin 2 [3V3, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(66.19 mm, 171.00 mm): Symbol R19 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(66.19 mm, 193.00 mm): Symbol R20 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(66.19 mm, 215.00 mm): Symbol R21 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(70.00 mm, 171.00 mm): Symbol R19 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(70.00 mm, 193.00 mm): Symbol R20 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(70.00 mm, 215.00 mm): Symbol R21 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(77.00 mm, 91.00 mm): Symbol U1 [Feather_WLED]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(77.00 mm, 132.00 mm): Symbol U2 [Feather_ESPH]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(82.19 mm, 43.00 mm): Symbol C4 Pin 1 [+, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(86.00 mm, 43.00 mm): Symbol C4 [C_Polarized]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 162.19 mm): Symbol R22 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(104.00 mm, 166.00 mm): Symbol R22 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 172.19 mm): Symbol C5 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(104.00 mm, 176.00 mm): Symbol C5 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 184.19 mm): Symbol R23 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(104.00 mm, 188.00 mm): Symbol R23 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 194.19 mm): Symbol C6 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(104.00 mm, 198.00 mm): Symbol C6 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 206.19 mm): Symbol R24 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(104.00 mm, 210.00 mm): Symbol R24 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(104.00 mm, 216.19 mm): Symbol C7 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(104.00 mm, 220.00 mm): Symbol C7 [C]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(136.00 mm, 237.00 mm): Symbol MH1 [Mechanical]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(146.00 mm, 223.00 mm): Symbol BT1 [Mechanical]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(146.00 mm, 237.00 mm): Symbol MH2 [Mechanical]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(156.00 mm, 237.00 mm): Symbol MH3 [Mechanical]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(166.00 mm, 237.00 mm): Symbol MH4 [Mechanical]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(213.19 mm, 58.00 mm): Symbol C1 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(213.19 mm, 130.00 mm): Symbol C2 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(213.19 mm, 202.00 mm): Symbol C3 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(217.00 mm, 58.00 mm): Symbol C1 [C]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(217.00 mm, 130.00 mm): Symbol C2 [C]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(217.00 mm, 202.00 mm): Symbol C3 [C]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(242.38 mm, 60.54 mm): Symbol U3 Pin 2 [INA, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(242.38 mm, 132.54 mm): Symbol U4 Pin 2 [INA, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(242.38 mm, 204.54 mm): Symbol U5 Pin 2 [INA, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(250.00 mm, 58.00 mm): Symbol U3 [TC4427A]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(250.00 mm, 130.00 mm): Symbol U4 [TC4427A]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(250.00 mm, 202.00 mm): Symbol U5 [TC4427A]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(282.00 mm, 34.19 mm): Symbol R13 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(282.00 mm, 38.00 mm): Symbol R13 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(282.00 mm, 65.00 mm): Symbol R14 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(282.00 mm, 68.81 mm): Symbol R14 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(282.00 mm, 106.19 mm): Symbol R15 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(282.00 mm, 110.00 mm): Symbol R15 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(282.00 mm, 137.00 mm): Symbol R16 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(282.00 mm, 140.81 mm): Symbol R16 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(282.00 mm, 178.19 mm): Symbol R17 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(282.00 mm, 182.00 mm): Symbol R17 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(282.00 mm, 209.00 mm): Symbol R18 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(282.00 mm, 212.81 mm): Symbol R18 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(299.19 mm, 45.00 mm): Symbol R1 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(299.19 mm, 72.00 mm): Symbol R2 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(299.19 mm, 117.00 mm): Symbol R3 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(299.19 mm, 144.00 mm): Symbol R4 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(299.19 mm, 189.00 mm): Symbol R5 Pin 1 [Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(299.19 mm, 216.00 mm): Symbol R6 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(303.00 mm, 45.00 mm): Symbol R1 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(303.00 mm, 72.00 mm): Symbol R2 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(303.00 mm, 117.00 mm): Symbol R3 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(303.00 mm, 144.00 mm): Symbol R4 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(303.00 mm, 189.00 mm): Symbol R5 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(303.00 mm, 216.00 mm): Symbol R6 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(326.00 mm, 49.19 mm): Symbol R7 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(326.00 mm, 53.00 mm): Symbol R7 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(326.00 mm, 76.19 mm): Symbol R8 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(326.00 mm, 80.00 mm): Symbol R8 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(326.00 mm, 121.19 mm): Symbol R9 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(326.00 mm, 125.00 mm): Symbol R9 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(326.00 mm, 148.19 mm): Symbol R10 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(326.00 mm, 152.00 mm): Symbol R10 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(326.00 mm, 193.19 mm): Symbol R11 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(326.00 mm, 197.00 mm): Symbol R11 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(326.00 mm, 220.19 mm): Symbol R12 Pin 1 [Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(326.00 mm, 224.00 mm): Symbol R12 [R]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(343.19 mm, 45.00 mm): Symbol Q1 Pin 1 [G, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(343.19 mm, 72.00 mm): Symbol Q2 Pin 1 [G, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(343.19 mm, 117.00 mm): Symbol Q3 Pin 1 [G, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(343.19 mm, 144.00 mm): Symbol Q4 Pin 1 [G, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(343.19 mm, 189.00 mm): Symbol Q5 Pin 1 [G, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(343.19 mm, 216.00 mm): Symbol Q6 Pin 1 [G, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(347.00 mm, 45.00 mm): Symbol Q1 [NMOS_GDS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(347.00 mm, 72.00 mm): Symbol Q2 [NMOS_GDS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(347.00 mm, 117.00 mm): Symbol Q3 [NMOS_GDS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(347.00 mm, 144.00 mm): Symbol Q4 [NMOS_GDS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(347.00 mm, 189.00 mm): Symbol Q5 [NMOS_GDS]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(347.00 mm, 216.00 mm): Symbol Q6 [NMOS_GDS]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(389.92 mm, 86.81 mm): Symbol J3 Pin 1 [1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(389.92 mm, 189.00 mm): Symbol J4 Pin 1 [1, Passive, Line]
+[endpoint_off_grid]: Symbol pin or wire end off connection grid
+    ; warning
+    @(389.92 mm, 216.00 mm): Symbol J5 Pin 1 [1, Passive, Line]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(395.00 mm, 83.00 mm): Symbol J3 [Conn_01x04]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(395.00 mm, 189.00 mm): Symbol J4 [Conn_01x01]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'GC'
+    ; warning
+    @(395.00 mm, 216.00 mm): Symbol J5 [Conn_01x01]
+
+ ** ERC messages: 105  Errors 0  Warnings 105
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
