@@ -1,0 +1,21 @@
+Garage Controller v1.8 enhanced manufacturing preflight
+=========================================================
+Carrier-board SMD pads: 0
+PTH pads set for solid zone connection: 182
+Class-aware minimum copper gap: 0.387 mm (('F.Cu', 'GND', 'C6.2', 'DOOR3', 'T22'))
+Minimum copper-clearance margin: 0.087 mm (('F.Cu', 'GND', 'C6.2', 'DOOR3', 'T22', 0.3))
+Minimum copper-to-NPTH gap: 1.025 mm (('BT1.1', 'F.Cu', 'ESPH_WH1', 'T65'))
+Minimum hole-to-hole gap: 1.440 mm (('Q1.1', 'Q1.2'))
+Minimum annular ring: 0.200 mm (V0)
+Minimum copper-to-board-edge gap: 1.500 mm (('B.Cu', 'GND', 'T109'))
+Approximate front-silkscreen/mask intersections: 0
+Right-edge connector rotations: {'J3': 0.0, 'J4': 0.0, 'J5': 0.0}
+
+Issues:
+- None detected
+
+Scope:
+- Copper clearance uses the project net-class values: 0.25 mm default, 0.30 mm power/GND, 0.35 mm LED returns.
+- Unused Feather/header pads are included as no-net copper obstacles.
+- NPTH, hole, edge, annular-ring, text-size, and approximate silkscreen/mask checks are included.
+- Zone fill topology and KiCad-specific rule semantics still require a native refill and DRC pass.

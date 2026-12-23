@@ -1,0 +1,21 @@
+Garage Controller v1.8 through-hole routing sanity report
+========================================================
+Footprints: 55
+Pads total: 190
+PTH copper pads: 182
+NPTH holes/slots: 8
+SMD pads: 0
+Track segments: 148
+Vias: 15
+Nets: 36
+Minimum approximate different-net gap observed: 0.387 mm (('F.Cu', 'GND', 'C6.2', 'DOOR3', 'T22'))
+
+Warnings (manual review):
+- None from approximate courtyard model
+
+Issues:
+- None detected by the custom geometry/connectivity checker
+
+Important:
+- This is not KiCad native DRC. Refill zones and run KiCad 10 DRC before fabrication.
+- Courtyard warnings can include intentional close placement; inspect all listed pairs.

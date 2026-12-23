@@ -1,0 +1,7 @@
+Suggested two-line laser engraving:
+
+POWER OFF ATX BEFORE
+CONNECTING EITHER USB-C
+
+Optional smaller third line:
+LED +12V IS EXTERNALLY FUSED
