@@ -123,8 +123,9 @@ remote_transmitter:
 #   1. Flash this firmware and open the ESPHome log viewer
 #   2. Point your AC remote directly at the VS1838B from ~10-20cm
 #   3. Press each button you want to capture
-#   4. Copy the "Raw:" line from the log into the corresponding
-#      button's code: [] array below
+#   4. Paste the "Raw:" values into the matching button's
+#      commented-out transmit_raw block below, uncomment it, and
+#      delete that button's logger.log line
 #   5. Set logger level: INFO once done to reduce log noise
 # ═══════════════════════════════════════════════════════════
 remote_receiver:
