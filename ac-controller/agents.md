@@ -119,8 +119,15 @@ Adjust the entity ID to match the actual Z-wave outlet entity.
   touching, not collisions; `pads_reach` and `seats_reach` must overlap
 - Full details in [enclosure/specs.md](enclosure/specs.md)
 - Render STLs: `cd enclosure && ./render.sh`; previews: `./render.sh previews`
-  (uses `xvfb-run` when there's no display). STLs go to `enclosure/stl/`
-  (gitignored); PNGs to `enclosure/preview/`
+  (uses `xvfb-run` when there's no display). STLs go to `enclosure/stl/` and
+  **are committed**, marked `linguist-generated` in the root
+  `.gitattributes`. They come from `print.scad` at `$fn = 128`, laid on z = 0
+  in print orientation (cover and cap flipped). Nothing checks they're
+  current: after any geometry change, re-run `./render.sh` and commit them
+  with the change. PNGs go to `enclosure/preview/`
+- `-D` overrides work on values from the included `params.scad` (e.g.
+  `-D '$fn=128'`, `-D corner_r=6`), since `include` is textual and the
+  command-line assignment comes last
 - OpenSCAD here is 2021.01 from apt. Two traps: a bare `--render` swallows
   the next argument, so put it before `-o` and the file name; and preview
   mode paints every cut face one colour, which is why the section preview is

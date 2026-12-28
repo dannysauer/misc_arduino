@@ -16,17 +16,10 @@
 //   still; only the two screw counterbores bridge.
 // MATERIAL: PETG
 //
-// NOTE: modelled where it sits in the assembly, ~31 mm along +Z from the
-//   box's aperture wall. Slicers drop it onto the bed on import.
+// NOTE: modelled where it sits in the assembly, flared face up. The STL
+//   that render.sh exports comes from print.scad, flipped onto that face.
 
 include <params.scad>
-
-// Seat runs from the cap's top face down to the throat
-sock_seat_h = sqrt(pow(ball_r + ball_cl, 2) - pow(sock_throat_d/2, 2))
-              - sock_gap;
-cap_h  = sock_seat_h + sock_flare_h;
-cap_z0 = ball_cz + sock_gap;   // face nearest the cover
-cap_z1 = cap_z0 + cap_h;       // outer face
 
 module socket_cap() {
     difference() {

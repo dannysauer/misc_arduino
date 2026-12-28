@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # check.sh — geometry checks for the enclosure
 #
-# 1. Exports every printable part and counts its connected shells. Each
-#    part must be exactly one shell: a second shell is a piece floating
-#    loose inside the model (an earlier lid shipped with exactly that).
+# 1. Exports every printable part the way render.sh does (from print.scad)
+#    and counts its connected shells. Each part must be exactly one shell:
+#    a second shell is a piece floating loose inside the model (an earlier
+#    lid shipped with exactly that). Each must also sit on z = 0, which
+#    shows print.scad laid it down on the face it's meant to print on.
 # 2. Runs the interference tests in checks.scad. Each must come out empty
 #    or zero-volume: parts that rest on each other (cover on the box rim,
 #    board on its seats, LED flange in its counterbore) share a face, and
@@ -23,7 +25,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 fail=0
 
-# Small STL helper: `stl.py shells FILE` or `stl.py volume FILE`
+# Small STL helper: `stl.py shells|volume|zmin FILE`
 cat > "$TMP/stl.py" <<'PY'
 import struct, sys
 mode, path = sys.argv[1], sys.argv[2]
@@ -31,7 +33,10 @@ data = open(path, "rb").read()
 n = struct.unpack_from("<I", data, 80)[0]
 tris = [[struct.unpack_from("<3f", data, 84 + i * 50 + 12 + 12 * k)
          for k in range(3)] for i in range(n)]
-if mode == "volume":
+if mode == "zmin":
+    z = min(p[2] for t in tris for p in t)
+    print(f"{0.0 if abs(z) < 5e-4 else z:.3f}")   # no "-0.000"
+elif mode == "volume":
     v = 0.0
     for a, b, c in tris:
         v += (a[0] * (b[1] * c[2] - c[1] * b[2])
@@ -73,15 +78,17 @@ probe() {
     fi
 }
 
-echo "── Shell count (each part must be 1) ──"
+echo "── Printed parts (each must be 1 shell, sitting on z = 0) ──"
 for part in ball_post base_plate box cover socket_cap; do
-    if ! openscad --export-format binstl -o "$TMP/$part.stl" "$part.scad" \
-            >"$TMP/$part.log" 2>&1; then
+    if ! openscad --export-format binstl -o "$TMP/$part.stl" \
+            -D "part=\"$part\"" print.scad >"$TMP/$part.log" 2>&1; then
         echo "  $part: RENDER FAILED"; cat "$TMP/$part.log"; fail=1; continue
     fi
     n=$(python3 "$TMP/stl.py" shells "$TMP/$part.stl")
-    if [ "$n" = 1 ]; then echo "  $part: 1 shell"
-    else echo "  $part: $n shells  ← FAIL"; fail=1; fi
+    z=$(python3 "$TMP/stl.py" zmin "$TMP/$part.stl")
+    msg="$n shell(s), lowest point z = $z"
+    if [ "$n" = 1 ] && [ "$z" = "0.000" ]; then echo "  $part: $msg"
+    else echo "  $part: $msg  ← FAIL"; fail=1; fi
 done
 
 echo "── Interference (must be clear, or touching only) ──"

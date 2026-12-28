@@ -7,23 +7,30 @@
 #   ./render.sh previews     # PNGs → preview/ (uses xvfb-run if there is
 #                            # no display, e.g. in a container)
 #
+# The STLs come from print.scad, so each one sits on the bed in its print
+# orientation. They're exported at $fn = 128, twice the preview setting in
+# params.scad; set FN to change that (FN=64 ./render.sh for a quick look).
+# stl/ is committed: re-run this after any change to the geometry, so the
+# files match the source.
+#
 # Requires OpenSCAD 2021.01 or later.
 # Install: sudo apt install openscad   (Debian/Ubuntu; add xvfb for previews)
 #          sudo dnf install openscad   (Fedora)
 #          brew install openscad       (macOS)
 #
-# For final prints set $fn = 128 in params.scad before rendering.
 # Run ./check.sh after any geometry change.
 
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 PARTS="ball_post base_plate box cover socket_cap"
+FN="${FN:-128}"
 
 render() {
     mkdir -p stl
     echo "Rendering $1 ..."
-    openscad --export-format binstl -o "stl/$1.stl" "$1.scad"
+    openscad --export-format binstl -o "stl/$1.stl" \
+        -D "part=\"$1\"" -D "\$fn=$FN" print.scad
     echo "  → stl/$1.stl"
 }
 

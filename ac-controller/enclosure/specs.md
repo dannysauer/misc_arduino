@@ -15,6 +15,12 @@ you run the antenna outside.
 | `cover.scad` | Flat back plate carrying the ball socket | ~1 h |
 | `socket_cap.scad` | Ball clamp, bolts to the cover | ~15 min |
 
+Ready-to-print STLs of all five are in `stl/`. Each one already sits on the
+bed in its print orientation, so it goes into a slicer as-is. They're
+generated from the defaults in `params.scad`, so check
+[Before you print](#before-you-print) first. If one of those measurements is
+different on your hardware, change it and run `./render.sh` to regenerate them.
+
 The rest of the directory supports those five:
 
 | File | Purpose |
@@ -23,7 +29,8 @@ The rest of the directory supports those five:
 | `assembly.scad` | Preview only, never export it. Set `tilt`, `explode` or `section = true` to look around. |
 | `mocks.scad` | Stand-ins for the board, camera, USB plug, antenna lead and IR parts |
 | `checks.scad`, `check.sh` | Collision tests and shell counts — run `./check.sh` after any change |
-| `render.sh` | Exports STLs, or refreshes `preview/*.png` |
+| `print.scad` | Lays one part on the bed in its print orientation; `render.sh` exports the STLs from it |
+| `render.sh` | Exports `stl/*.stl`, or refreshes `preview/*.png` |
 
 ## How it works
 
@@ -285,11 +292,17 @@ the cap can't be fitted.
 
 ```bash
 cd enclosure/
-./render.sh              # all parts → stl/
+./render.sh              # all parts → stl/, laid out for printing
 ./render.sh cover        # one part
+FN=64 ./render.sh        # quicker, coarser export (the default is $fn = 128)
 ./render.sh previews     # refresh preview/*.png (uses xvfb-run if there's no display)
-./check.sh               # shell counts, collisions, tilt range, cap captivity
+./check.sh               # shell counts, bed contact, collisions, tilt range, cap captivity
 ```
+
+The STLs in `stl/` are committed and marked as generated in the repo's
+`.gitattributes`, so GitHub collapses them in diffs. Nothing checks that
+they're current. Re-run `./render.sh` after any change to the geometry, and
+commit the new STLs with the change.
 
 `check.sh` takes several minutes. It should end with `All checks passed.`; any
 line marked `← FAIL` names the parts that collide or the part with a loose
@@ -297,6 +310,7 @@ piece. "Touching" is expected where parts rest on each other, such as the
 cover on the rim. Two tests must show overlap: `pads_reach` (the cover pads
 bite the board) and `seats_reach` (the seats meet it).
 
-Set `$fn = 128` before the final export. The cover and the socket cap are
-modelled where they sit in the assembly, tens of millimetres along +Z; slicers
-drop them onto the bed.
+The part files model each part where it sits in the assembly, which leaves the
+cover and the socket cap upside down for printing. `print.scad` flips those
+two and drops every part onto `z = 0`. `check.sh` exports the parts through it
+too, and fails a part whose lowest point isn't on the bed.

@@ -223,6 +223,13 @@ sock_nut_af   = 5.6;   // press-fit pocket for an M3 nut (5.5 across flats)
 sock_nut_depth = 4.6;  // pocket depth; the nut is pulled to the far end
 sock_cb_d     = 6.4;   // counterbore for the screw head, in the cap
 sock_cb_h     = 3.0;
+// Where the cap ends up. Its seat runs from the face nearest the cover
+// down to the throat, and the flare continues to the outer face.
+sock_seat_h = sqrt(pow(ball_r + ball_cl, 2) - pow(sock_throat_d/2, 2))
+              - sock_gap;
+cap_h  = sock_seat_h + sock_flare_h;
+cap_z0 = ball_cz + sock_gap;   // face nearest the cover
+cap_z1 = cap_z0 + cap_h;       // outer (flared) face
 
 // ── BASE: wall plate + separate ball-post ──────────────────────
 // Plate and visible post geometry are unchanged from the one-piece base;
