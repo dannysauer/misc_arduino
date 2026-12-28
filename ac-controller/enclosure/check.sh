@@ -87,7 +87,7 @@ done
 echo "── Interference (must be clear, or touching only) ──"
 for t in box_cover cover_cap box_cap board camera usb_receptacle usb_plug \
          antenna_lead lead_board ir_led receiver led_camera rx_camera ir_board \
-         post_plate post_tilt plate_tilt; do
+         screw_edge post_plate post_tilt plate_tilt; do
     r=$(probe -D "test=\"$t\"")
     case "$r" in
         empty)    echo "  $t: clear" ;;

@@ -58,6 +58,21 @@ if (test == "rx_camera")      intersection() { mock_receiver(); mock_camera(); }
 if (test == "ir_board")
     intersection() { union() { mock_ir_led(); mock_receiver(); } mock_board(); }
 
+// ── cover screw counterbores against the rounded corners ────────
+// Each must keep at least 0.5 mm of wall to the outside, so it has to
+// stay clear of the outline shrunk by that much
+if (test == "screw_edge")
+    intersection() {
+        for (sx = [-1, 1]) for (sy = [-1, 1])
+            translate([sx * stand_x, sy * stand_y, cover_z0])
+                cylinder(h = cover_t, d = cover_cb_d);
+        difference() {
+            translate([-box_w, -box_l, cover_z0 - 1])
+                cube([2*box_w, 2*box_l, cover_t + 2]);
+            shell_outline(cover_z0 - 1, cover_t + 2, inset = 0.5);
+        }
+    }
+
 // ── base on the ball, at tilt_x / tilt_y ────────────────────────
 if (test == "post_tilt")
     intersection() { printed(); on_ball() ball_post(); }

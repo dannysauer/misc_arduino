@@ -238,6 +238,7 @@ the box frame.
 | `wire_gap` | 2.0 mm | room behind the board for solder joints |
 | `plug_w` × `plug_h` | 12.5 × 7.0 mm | USB cable overmold; the opening adds `plug_cl` |
 | `box_w` × `box_l` | 31.2 × 27.6 mm | outer footprint; 19.5 mm deep |
+| `corner_r` | 4.0 mm | vertical corners of the box and cover, rounded together so the seam is flush |
 | `cam_hole_d` | 9.0 mm | aperture, flared outside by `cam_flare` |
 | `ir_led_d` | 5.0 mm | **T-5. Set 3.0 (and `ir_led_flange` 3.8) for a T-1.** |
 | `vs_w` × `vs_h` × `vs_d` | 5.8 × 7.4 × 3.0 mm | VS1838B body |
@@ -269,6 +270,12 @@ add-on board.
 far half, below `y` ≈ 2.4. Past that, the camera comes to within a millimetre
 of the floor and its flex cable to within 4 mm. Run `./check.sh` afterwards;
 it tests both against the board, the camera, the walls and the seats.
+
+**Rounder corners**: raise `corner_r`. Past about 6 mm, the wall between the
+cover's screw counterbores and the corners drops under 0.5 mm, and `check.sh`'s
+`screw_edge` test fails. Only the vertical corners are rounded: the counterbores
+sit 0.6 mm from the side faces, so rounding the edges of the front face or the
+cover's outer face would need a wider box.
 
 **More tilt**: raise `sock_throat_d` or lower `post_d_top`, then check the cap
 still wraps enough of the ball to grip. Keep `post_d_base` under the throat or

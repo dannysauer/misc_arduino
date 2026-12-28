@@ -48,8 +48,9 @@ Adjust the entity ID to match the actual Z-wave outlet entity.
 - Secrets: copy `secrets.yaml.template` → `secrets.yaml` (gitignored)
 - Validate with `esphome config ac-controller.yaml` (needs a `secrets.yaml`;
   the template's API key placeholder isn't valid base64, so put a real or
-  dummy 32-byte base64 key in). Last checked clean, no warnings, on ESPHome
-  2026.11.3. Never compiled here: that needs the ESP-IDF toolchain download
+  dummy 32-byte base64 key in). Last checked valid on ESPHome 2026.11.3,
+  with one warning: it recommends OTA `encryption` over the `password` the
+  config uses. Never compiled here: that needs the ESP-IDF toolchain download
 
 ## Display Reading (`ac_display_reader.py.template`)
 
@@ -105,7 +106,10 @@ Adjust the entity ID to match the actual Z-wave outlet entity.
   the bottom of its face, so it lies face down with its legs along the floor
 - No microSD card: in the model an inserted card overhangs the USB end by
   3.1 mm and would hit the end wall
-- All parametric OpenSCAD; **all** dimensions live in `params.scad`
+- All parametric OpenSCAD; **all** dimensions live in `params.scad`. It also
+  holds `shell_outline()`, the rounded outline (`corner_r`) that the box and
+  cover share so their seam stays flush. Only the vertical corners are
+  rounded: the cover's screw counterbores are 0.6 mm from the side faces
 - `mocks.scad` builds the board from the STEP parts' bounding boxes, kept in
   the STEP frame and moved into the box by `from_step()`. They were checked
   to enclose every surface point of the real model (card excluded).

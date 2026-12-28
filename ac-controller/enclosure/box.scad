@@ -45,8 +45,7 @@ module box() {
         union() {
             difference() {
                 // ── Shell ─────────────────────────────────────────
-                translate([-box_w/2, -box_l/2, -wall])
-                    cube([box_w, box_l, wall + stand_top]);
+                shell_outline(-wall, wall + stand_top);
                 // ── Cavity ────────────────────────────────────────
                 translate([-ci_w/2, ci_y0, 0])
                     cube([ci_w, ci_y1 - ci_y0, stand_top + 1]);

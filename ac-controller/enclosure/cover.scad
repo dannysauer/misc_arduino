@@ -23,8 +23,8 @@ module cover() {
     difference() {
         union() {
             // ── Plate ─────────────────────────────────────────────
-            translate([-cover_w/2, -cover_l/2, cover_z0])
-                cube([cover_w, cover_l, cover_t]);
+            // Same rounded outline as the box, so the seam is flush
+            shell_outline(cover_z0, cover_t);
 
             // ── Clamp pads ────────────────────────────────────────
             // One per long edge, directly opposite the seats. Each

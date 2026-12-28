@@ -144,6 +144,11 @@ box_w = 2 * (stand_x + cover_cb_d/2 + 0.6);    // 31.18 — counterbores fit
 box_l = 2 * (max(-ci_y0, ci_y1) + wall);       // 27.59 — symmetric about
                                                // the ball, so the far wall
                                                // is a touch thicker
+// The four vertical corners of the box and cover, rounded to the same
+// radius so the seam between them stays flush. The cover's screw
+// counterbores sit close to those corners: past about 6 mm the wall
+// between them drops under 0.5 mm, and check.sh's screw_edge test fails.
+corner_r = 4.0;
 
 // ── APERTURE WALL FEATURES ─────────────────────────────────────
 // All three optical parts look out of this one face. The camera is over
@@ -250,6 +255,16 @@ post_pilot  = 2.5;     // M3 self-taps into the post
 post_pilot_h = 13.0;   // pilot depth from the spigot's end face
 csk_d       = 6.4;     // M3 flat-head countersink, back face of the plate
 csk_hole_d  = 3.4;
+
+// ── SHARED SHAPES ──────────────────────────────────────────────
+// Outer outline of the box and cover: box_w × box_l with its vertical
+// corners rounded by corner_r, extruded from z0 for h.
+module shell_outline(z0, h, inset = 0) {
+    translate([0, 0, z0])
+        linear_extrude(h)
+            offset(r = corner_r - inset) offset(delta = -corner_r)
+                square([box_w, box_l], center = true);
+}
 
 // ── GLOBAL RENDER QUALITY ──────────────────────────────────────
 $fn = 64;   // 32 for fast preview, 128 for final STL export
