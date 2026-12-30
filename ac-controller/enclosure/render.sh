@@ -10,10 +10,11 @@
 # The STLs come from print.scad, so each one sits on the bed in its print
 # orientation. They're exported at $fn = 128, twice the preview setting in
 # params.scad; set FN to change that (FN=64 ./render.sh for a quick look).
-# stl/ is committed: re-run this after any change to the geometry, so the
-# files match the source.
+# stl/ is committed. The repo's pre-commit hook runs this whenever a .scad
+# file changes; without the hook, re-run it by hand after any change to the
+# geometry, so the files match the source.
 #
-# Requires OpenSCAD 2021.01 or later.
+# Requires OpenSCAD 2021.01 or later, and python3.
 # Install: sudo apt install openscad   (Debian/Ubuntu; add xvfb for previews)
 #          sudo dnf install openscad   (Fedora)
 #          brew install openscad       (macOS)
@@ -26,11 +27,43 @@ cd "$SCRIPT_DIR"
 PARTS="ball_post base_plate box cover socket_cap"
 FN="${FN:-128}"
 
+if ! command -v openscad >/dev/null; then
+    echo "render.sh needs openscad on the PATH (install notes at the top of" >&2
+    echo "this script). To commit without regenerating the STLs, run:" >&2
+    echo "  SKIP=render-stls git commit ..." >&2
+    exit 1
+fi
+
+# OpenSCAD writes the same triangles in a different order on each run.
+# Sorting them gives the same bytes for the same geometry, so git (and the
+# pre-commit hook) only sees a change when the part really changed. Each
+# triangle's corners are rotated, not reordered, to keep its winding.
+canonical_stl() {
+    python3 - "$1" <<'PY'
+import struct, sys
+path = sys.argv[1]
+data = open(path, "rb").read()
+n = struct.unpack_from("<I", data, 80)[0]
+tris = []
+for i in range(n):
+    f = struct.unpack_from("<12f", data, 84 + i * 50)
+    normal, v = f[:3], [f[3:6], f[6:9], f[9:12]]
+    k = v.index(min(v))
+    tris.append((tuple(v[k:] + v[:k]), normal))
+tris.sort()
+with open(path, "wb") as out:
+    out.write(data[:80] + struct.pack("<I", n))
+    for v, normal in tris:
+        out.write(struct.pack("<12fH", *normal, *v[0], *v[1], *v[2], 0))
+PY
+}
+
 render() {
     mkdir -p stl
     echo "Rendering $1 ..."
     openscad --export-format binstl -o "stl/$1.stl" \
         -D "part=\"$1\"" -D "\$fn=$FN" print.scad
+    canonical_stl "stl/$1.stl"
     echo "  → stl/$1.stl"
 }
 

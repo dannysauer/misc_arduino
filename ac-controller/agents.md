@@ -5,19 +5,22 @@ Hints, assumptions, and context for future agents working on this project.
 ## Hardware
 
 **Main board**: Seeed Studio XIAO ESP32S3 Sense
-- Product page: https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html
-- Wiki / pinout: https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
-- Camera pins: https://wiki.seeedstudio.com/xiao_esp32s3_camera_usage/
+
+- Product page: <https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html>
+- Wiki / pinout: <https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/>
+- Camera pins: <https://wiki.seeedstudio.com/xiao_esp32s3_camera_usage/>
 - ESP32-S3R8 chip, 8 MB PSRAM (octal), 8 MB Flash, OV2640 camera, PDM mic
 - No built-in IR LED — IR LED is external hardware wired to GPIO4 (D3)
 - VS1838B IR receiver wired to GPIO3 (D2)
 - User-accessible GPIOs on headers: D0–D10 = GPIO1–GPIO9, GPIO43, GPIO44
 
 **AC unit**: Brand/model unknown. IR protocol unknown.
+
 - IR codes must be learned via the VS1838B receiver and the ESPHome log
-- After identifying the brand, check https://esphome.io/components/climate/climate_ir.html
-  for a native protocol; if supported, replace raw button entities with a
-  `climate` entity for a cleaner HA integration
+- After identifying the brand, check
+  <https://esphome.io/components/climate/climate_ir.html> for a native
+  protocol; if supported, replace raw button entities with a `climate` entity
+  for a cleaner HA integration
 
 **Power control**: A Z-wave smart outlet already in Home Assistant controls AC
 power and tracks consumption. ESPHome does not interact with it. HA template
@@ -122,9 +125,14 @@ Adjust the entity ID to match the actual Z-wave outlet entity.
   (uses `xvfb-run` when there's no display). STLs go to `enclosure/stl/` and
   **are committed**, marked `linguist-generated` in the root
   `.gitattributes`. They come from `print.scad` at `$fn = 128`, laid on z = 0
-  in print orientation (cover and cap flipped). Nothing checks they're
-  current: after any geometry change, re-run `./render.sh` and commit them
-  with the change. PNGs go to `enclosure/preview/`
+  in print orientation (cover and cap flipped), with triangles sorted so
+  the same geometry gives the same bytes. The `render-stls` pre-commit hook
+  (root `.pre-commit-config.yaml`) re-runs `render.sh` when a `.scad` file
+  changes; pre-commit.ci skips it (no OpenSCAD there). If you commit without
+  the hook, re-run `./render.sh` and commit the STLs with the change. PNGs go
+  to `enclosure/preview/` and no hook regenerates them
+- Run `pre-commit run --all-files` before pushing: CI runs the same hooks
+  (whitespace, YAML syntax, markdownlint, shellcheck) on the whole repo
 - `-D` overrides work on values from the included `params.scad` (e.g.
   `-D '$fn=128'`, `-D corner_r=6`), since `include` is textual and the
   command-line assignment comes last

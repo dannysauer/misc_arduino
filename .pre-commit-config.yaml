@@ -1,0 +1,51 @@
+# Checks that run on every commit, via https://pre-commit.com. Set up once:
+#   pip install pre-commit
+#   pre-commit install
+# Run everything by hand with `pre-commit run --all-files`.
+#
+# pre-commit.ci runs the same hooks on pull requests, except those listed
+# under ci.skip: it can't install OpenSCAD, so the STL hook only runs
+# locally. Nothing in CI checks that the committed STLs are current.
+
+ci:
+  skip: [render-stls]
+  autoupdate_schedule: quarterly
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        # Syntax only: ESPHome and Home Assistant use custom tags such as
+        # !secret and !lambda, which a plain YAML loader rejects.
+        args: [--unsafe]
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        # The final-quality STLs run up to about 800 KB each
+        args: [--maxkb=1024]
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: v0.25.0
+    hooks:
+      - id: markdownlint-cli2
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+
+  - repo: local
+    hooks:
+      # Re-exports enclosure/stl/*.stl whenever the geometry changes. If an
+      # STL changes, the commit stops so you can stage the new files.
+      # Needs openscad and python3; SKIP=render-stls git commit skips it.
+      - id: render-stls
+        name: regenerate enclosure STLs
+        language: system
+        entry: ac-controller/enclosure/render.sh
+        files: ^ac-controller/enclosure/(.*\.scad|render\.sh)$
+        pass_filenames: false

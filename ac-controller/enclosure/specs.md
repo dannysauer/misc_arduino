@@ -40,7 +40,7 @@ so the lens and the IR parts look out through that face and every solder joint
 stays inside. The cover closes the back, carries the ball socket, and clamps
 the board.
 
-```
+```text
      −Z  ← camera, IR emitter and IR receiver all look this way
    ┌──────────────────────┐   aperture wall: 3 holes, nothing else
    │ ▓LED ▓rx     ▓camera │   IR parts in pockets, camera over the USB end
@@ -300,9 +300,17 @@ FN=64 ./render.sh        # quicker, coarser export (the default is $fn = 128)
 ```
 
 The STLs in `stl/` are committed and marked as generated in the repo's
-`.gitattributes`, so GitHub collapses them in diffs. Nothing checks that
-they're current. Re-run `./render.sh` after any change to the geometry, and
-commit the new STLs with the change.
+`.gitattributes`, so GitHub collapses them in diffs. With the repo's
+pre-commit hooks installed (`pip install pre-commit`, then `pre-commit
+install`), a commit that touches a `.scad` file re-runs `./render.sh`. If an
+STL comes out different, the commit stops so you can stage it. pre-commit.ci
+can't install OpenSCAD, so CI skips this hook. Without the hooks, re-run
+`./render.sh` yourself after any change to the geometry.
+
+`render.sh` sorts each STL's triangles after export. OpenSCAD writes them in a
+different order every run, so without the sort every STL would look changed.
+A different OpenSCAD version can still produce slightly different triangles,
+which shows up as changed STLs the first time you commit with it.
 
 `check.sh` takes several minutes. It should end with `All checks passed.`; any
 line marked `← FAIL` names the parts that collide or the part with a loose
