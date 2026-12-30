@@ -50,26 +50,26 @@ int brightness = BrightMax;
 // read the buttons
 int read_LCD_buttons()
 {
- adc_key_in = analogRead(PinButton);      // read the value from the sensor 
+ adc_key_in = analogRead(PinButton);      // read the value from the sensor
  //return adc_key_in;
  // example buttons when read are centered at these valies: 0, 144, 329, 504, 741
  // Danny: 0, 100, 256, 412, 641
  // we add approx 50 to those values and check to see if we are close
  if (adc_key_in > 1000) return btnNONE; // We make this the 1st option for speed reasons since it will be the most likely result
  // For V1.1 us this threshold
- if (adc_key_in < (0   + (100 - 0)   / 2 ))  return btnRIGHT;  
- if (adc_key_in < (100 + (256 - 100) / 2 ))  return btnUP; 
- if (adc_key_in < (256 + (412 - 256) / 2 ))  return btnDOWN; 
- if (adc_key_in < (412 + (641 - 412) / 2 ))  return btnLEFT; 
- if (adc_key_in <= 1000)                     return btnSELECT;  
+ if (adc_key_in < (0   + (100 - 0)   / 2 ))  return btnRIGHT;
+ if (adc_key_in < (100 + (256 - 100) / 2 ))  return btnUP;
+ if (adc_key_in < (256 + (412 - 256) / 2 ))  return btnDOWN;
+ if (adc_key_in < (412 + (641 - 412) / 2 ))  return btnLEFT;
+ if (adc_key_in <= 1000)                     return btnSELECT;
 
  // For V1.0 comment the other threshold and use the one below:
 /*
- if (adc_key_in < 50)   return btnRIGHT;  
- if (adc_key_in < 195)  return btnUP; 
- if (adc_key_in < 380)  return btnDOWN; 
- if (adc_key_in < 555)  return btnLEFT; 
- if (adc_key_in < 790)  return btnSELECT;   
+ if (adc_key_in < 50)   return btnRIGHT;
+ if (adc_key_in < 195)  return btnUP;
+ if (adc_key_in < 380)  return btnDOWN;
+ if (adc_key_in < 555)  return btnLEFT;
+ if (adc_key_in < 790)  return btnSELECT;
 */
 
  return btnNONE;  // when all others fail, return this...
