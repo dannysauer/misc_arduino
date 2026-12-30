@@ -8,7 +8,7 @@
  * http://www.amazon.com/gp/product/B00LZCTMJM
  */
 
-/* 
+/*
  set up for the RTC and other time stuff
  Libraries used are at
   http://www.pjrc.com/teensy/td_libs_Time.html
@@ -359,7 +359,7 @@ void menuLoop(){
 void pause(unsigned long d){
   unsigned long start_milli = millis();
   while( millis() - start_milli < d ){
-    // nothin'  
+    // nothin'
   }
 }
 
@@ -436,7 +436,7 @@ void setup() {
   restore_bright();
   /*
    * this might be needed to crank brightness back up to max :/
-   * 
+   *
   for (int i = 0 ; i < EEPROM.length() ; i++) {
     EEPROM.write(i, 0);
   }
@@ -477,7 +477,7 @@ void setup() {
 
   //MenuItem mi_backlight("Backlight Brightness");
   SmartMenuItem mi_backlight("Backlight Brightness", &mcb_backlight, NULL, NULL);
-  
+
   Menu     mm_retirement(       "Retirement Date"  );
   MenuItem mi_retirement_year(  "Retirement Year"  , &mcb_retirement_year );
   MenuItem mi_retirement_month( "Retirement Month" , &mcb_retirement_month);

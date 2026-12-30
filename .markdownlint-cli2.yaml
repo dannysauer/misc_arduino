@@ -1,0 +1,10 @@
+# markdownlint settings, used by the pre-commit hook. Rule reference:
+# https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+config:
+  # Wrap prose at 80 columns. Table rows and code blocks can run longer.
+  MD013:
+    tables: false
+    code_blocks: false
+  # The tables use GitHub's |---|---| delimiter rows, which none of this
+  # rule's styles accept.
+  MD060: false

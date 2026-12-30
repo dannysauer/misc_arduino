@@ -36,4 +36,3 @@ void RetirementDisplay::add_screen(RetirementScreen* s){
     s->set_prev(endscreen);
   }
 }
-
